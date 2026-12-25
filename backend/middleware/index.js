@@ -19,7 +19,7 @@ export const validate = schema => (req, res, next) => {
 };
 const types = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 export const upload = multer({
-  storage: multer.diskStorage({ destination: 'uploads', filename: (req, f, cb) => cb(null, `${randomUUID()}.${types[f.mimetype]}`) }),
+  storage: multer.diskStorage({ destination: process.env.VERCEL ? '/tmp/uploads' : 'uploads', filename: (req, f, cb) => cb(null, `${randomUUID()}.${types[f.mimetype]}`) }),
   limits: { fileSize: 2 * 1024 * 1024, files: 1 },
   fileFilter: (req, f, cb) => types[f.mimetype] ? cb(null, true) : cb(fail(400, 'Only JPG, PNG or WebP'))
 });
