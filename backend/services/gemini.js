@@ -18,8 +18,16 @@ export async function assist(message) {
     });
     if (!r.ok) { console.error(`Gemini ${r.status}:`, await r.text()); return fallback; }
     const data = await r.json();
-    const raw = (data.outputs?.map(o => o.text || '').join('') || data.output?.text || data.text || '').replace(/```json|```/g, '').trim();
-    return JSON.parse(raw);
+    const stepText = (data.steps || [])
+      .filter(s => s.type === 'model_output')
+      .flatMap(s => s.content || [])
+      .map(c => c.text || '')
+      .join('');
+    const raw = (stepText || data.outputs?.map(o => o.text || '').join('') || data.output?.text || data.text || '')
+      .replace(/```json|```/g, '')
+      .trim();
+    const match = raw.match(/\{[\s\S]*\}/);
+    return JSON.parse(match ? match[0] : raw);
   } catch (e) {
     console.error('Gemini error:', e.message);
     return fallback;
