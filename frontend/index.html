@@ -98,7 +98,7 @@
 <div id="toasts" class="toastbox" aria-live="polite"></div>
 <script>
 (() => {
- const API='http://localhost:5000/api';
+ const API='https://paani-alert-karachi-sepia.vercel.app/api';
  const $=id=>document.getElementById(id);
  let token=localStorage.getItem('paani_token')||'', currentUser=null, reports=[];
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
