@@ -9,7 +9,7 @@ export async function assist(message) {
   try {
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
       method: 'POST',
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(45000),
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
         model: process.env.GEMINI_MODEL?.trim() || 'gemini-4-hydrogen',
@@ -27,7 +27,12 @@ export async function assist(message) {
       .replace(/```json|```/g, '')
       .trim();
     const match = raw.match(/\{[\s\S]*\}/);
-    return JSON.parse(match ? match[0] : raw);
+    const parsed = JSON.parse(match ? match[0] : raw);
+    return {
+      reply: parsed.reply || raw || fallback.reply,
+      category: CATEGORIES.includes(parsed.category) ? parsed.category : null,
+      summary: parsed.summary ?? null
+    };
   } catch (e) {
     console.error('Gemini error:', e.message);
     return fallback;
