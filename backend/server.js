@@ -1,0 +1,20 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import { connectDB } from './config/db.js';
+import api from './routes/index.js';
+if (!process.env.MONGODB_URI || !(process.env.JWT_SECRET?.length >= 32)) throw new Error('Set MONGODB_URI and a JWT_SECRET of 32+ characters in .env');
+const app = express();
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+app.use(express.json({ limit: '20kb' }));
+app.use('/uploads', express.static('uploads'));
+app.use('/api', api);
+app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
+app.use((err, req, res, next) => {
+  const status = err.code === 11000 ? 409 : err.name === 'CastError' || err.name === 'MulterError' ? 400 : err.status || 500;
+  if (status === 500) console.error(err);
+  res.status(status).json({ error: status === 500 ? 'Server error' : status === 409 ? 'Email already registered' : err.message });
+});
+await connectDB();
+app.listen(process.env.PORT || 5000, () => console.log('API ready'));

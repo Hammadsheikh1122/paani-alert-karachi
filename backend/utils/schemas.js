@@ -1,0 +1,13 @@
+import { z } from 'zod';
+import { CATEGORIES, STATUSES } from '../models/index.js';
+const text = (min, max) => z.string().trim().min(min).max(max);
+const email = z.string().trim().toLowerCase().email();
+const coord = n => z.preprocess(v => v === '' ? undefined : v, z.coerce.number().min(-n).max(n).optional());
+export const signup = z.object({ name: text(2, 60), email, password: z.string().min(8).max(72) });
+export const login = z.object({ email, password: z.string().min(1).max(72) });
+export const profile = z.object({ name: text(2, 60) });
+export const report = z.object({ title: text(5, 100), category: z.enum(CATEGORIES), description: text(10, 1500), area: text(2, 100), lat: coord(90), lng: coord(180) });
+export const status = z.object({ status: z.enum(STATUSES), note: z.string().trim().max(500).default('') });
+export const contact = z.object({ name: text(2, 60), email, message: text(10, 1000) });
+export const ask = z.object({ message: text(2, 2000) });
+export const active = z.object({ active: z.boolean() });

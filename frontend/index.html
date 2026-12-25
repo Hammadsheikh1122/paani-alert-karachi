@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>Paani Alert Karachi — Civic Water Watch</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#16243a;--line:#263750;--text:#edf5ff;--muted:#91a4bd;--cyan:#38d6d0;--blue:#5b9cff;--green:#46d39a;--amber:#f5bd55;--red:#ff7777;--shadow:0 18px 50px #02081766}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#153a4a66,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1240px;margin:auto;padding:22px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 18px;background:#101b2bcc;border:1px solid var(--line);border-radius:18px;position:sticky;top:10px;z-index:5;backdrop-filter:blur(14px);box-shadow:var(--shadow)}.brand{display:flex;align-items:center;gap:12px;min-width:220px}.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#36d8cf,#438cff);color:#061522;font-size:22px;font-weight:900}.brand strong{display:block;font-size:16px;letter-spacing:.1px}.brand small{color:var(--muted);font-size:11px}.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.nav button,.ghost{border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 13px;border-radius:11px}.nav button.active,.nav button:hover{background:#20344d;color:var(--text);border-color:#34516e}.right{display:flex;align-items:center;gap:10px}.status{font-size:12px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);white-space:nowrap}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:6px}.status.online .dot{background:var(--green);box-shadow:0 0 10px var(--green)}.status.offline .dot{background:var(--red)}.userchip{font-size:12px;color:var(--cyan);max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hero{padding:42px 8px 25px;display:flex;justify-content:space-between;gap:20px;align-items:end}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-1.5px;margin:10px 0}.hero p{color:var(--muted);max-width:640px;margin:0}.hero-mark{font-size:66px;opacity:.9;filter:drop-shadow(0 8px 24px #38d6d055)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 22px}.stat,.panel,.card{background:linear-gradient(160deg,#142238,#101a2b);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:16px}.panel{padding:18px;margin-bottom:16px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel h2{font-size:17px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:3px}.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.field{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}.field label{font-size:12px;color:#b7c7da}.field input,.field select,.field textarea{width:100%;border:1px solid #30445e;background:#0b1524;color:var(--text);border-radius:10px;padding:11px 12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #38d6d018}.field textarea{resize:vertical;min-height:100px}.field input[type=file]{padding:8px}.btn{border:0;border-radius:10px;padding:10px 15px;background:linear-gradient(120deg,var(--cyan),#66a8ff);color:#061522;font-weight:800}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#20344d;color:var(--text);border:1px solid #34516e}.btn.danger{background:#512b38;color:#ffdce1;border:1px solid #854252}.btn.small{font-size:12px;padding:7px 10px}.feed{display:grid;gap:10px}.report{padding:14px;border:1px solid var(--line);border-radius:13px;background:#0e1929}.reporttop{display:flex;justify-content:space-between;gap:12px;align-items:start}.report h3{font-size:15px;margin:0 0 5px}.report p{color:#b3c1d2;font-size:13px;margin:8px 0}.meta{font-size:11px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}.pill{font-size:10px;padding:5px 8px;border-radius:999px;background:#20344d;color:#c8dcf2;white-space:nowrap}.status-Pending{background:#493b22;color:#ffd58a}.status-In-Progress{background:#1e3b5c;color:#9ccaff}.status-Resolved{background:#174332;color:#8ff0bd}.status-Rejected{background:#482b35;color:#ffabb5}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #38506c;border-radius:13px}.map{height:290px;position:relative;overflow:hidden;border-radius:14px;border:1px solid #2a4961;background:linear-gradient(25deg,transparent 48%,#2a5262 49%,#2a5262 50%,transparent 51%),linear-gradient(145deg,transparent 45%,#24445b 46%,#24445b 47%,transparent 48%),radial-gradient(ellipse at 50% 50%,#18394b,#102338 65%,#0d1b2b)}.map:before,.map:after{content:"";position:absolute;border:1px solid #4e7a82;border-radius:50%;opacity:.28;transform:rotate(-18deg)}.map:before{inset:18% 10%}.map:after{inset:34% 23%}.maplabel{position:absolute;color:#9ab5c5;font-size:10px;letter-spacing:.5px}.pin{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--amber);border:2px solid white;box-shadow:0 0 0 5px #f5bd5530;transform:translate(-50%,-50%)}.pin.resolved{background:var(--green);box-shadow:0 0 0 5px #46d39a30}.pin.progress{background:var(--blue);box-shadow:0 0 0 5px #5b9cff30}.mapnote{font-size:11px;color:var(--muted);margin-top:9px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.hint{font-size:11px;color:var(--muted)}.notice{padding:11px 12px;border-radius:10px;background:#173447;border:1px solid #286078;color:#bcebf0;font-size:12px;margin-bottom:12px}.chat{display:flex;flex-direction:column;gap:10px;min-height:190px;max-height:360px;overflow:auto;padding:10px;background:#0b1524;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}.bubble{max-width:90%;padding:11px 13px;border-radius:13px;font-size:13px;white-space:pre-wrap}.bubble.bot{background:#1a3044;align-self:flex-start}.bubble.me{background:#17494c;align-self:flex-end}.inline{display:flex;gap:8px}.inline input{flex:1;min-width:0}.hidden{display:none!important}.adminrow{display:grid;grid-template-columns:1fr 150px 100px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.toastbox{position:fixed;right:18px;bottom:18px;z-index:20;display:grid;gap:8px}.toast{padding:12px 15px;border-radius:11px;background:#1b3145;border:1px solid #3c617a;box-shadow:var(--shadow);max-width:340px;font-size:13px}.toast.error{border-color:#a34c5a}.toast.success{border-color:#3d936e}footer{padding:20px 5px;color:#71869e;text-align:center;font-size:11px}.loading{opacity:.65;pointer-events:none}.spinner{display:inline-block;width:13px;height:13px;border:2px solid #ffffff55;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:900px){.topbar{position:static;flex-wrap:wrap}.brand{flex:1}.nav{order:3;width:100%;justify-content:flex-start;overflow:auto}.layout{grid-template-columns:1fr}.hero-mark{display:none}}@media(max-width:600px){.shell{padding:12px}.topbar{padding:12px}.right{margin-left:auto}.stats{grid-template-columns:1fr 1fr}.hero{padding:30px 4px 18px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.adminrow{grid-template-columns:1fr}.reporttop{flex-direction:column}.status{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+ <div class="brand"><div class="logo">💧</div><div><strong>Paani Alert Karachi</strong><small>COMMUNITY WATER WATCH</small></div></div>
+ <nav class="nav" aria-label="Main navigation">
+  <button class="active" data-tab="alerts">Alerts &amp; Map</button><button data-tab="report">Report Issue</button><button data-tab="ai">AI Assistant</button><button data-tab="admin">Admin Login</button>
+ </nav>
+ <div class="right"><span id="apiStatus" class="status"><i class="dot"></i>Checking API</span><span id="userChip" class="userchip"></span></div>
+</header>
+
+<section class="hero"><div><div class="eyebrow">Karachi • Water &amp; drainage response</div><h1>Every drop matters.<br><span style="color:var(--cyan)">Every alert counts.</span></h1><p>Report water shortages, leaking pipelines and urban flooding. Help your neighbourhood stay informed with a shared community alert feed.</p></div><div class="hero-mark">🌊</div></section>
+
+<section class="stats">
+ <div class="stat"><small>Total community alerts</small><strong id="totalStat">—</strong></div>
+ <div class="stat"><small>Pending</small><strong id="pendingStat">—</strong></div>
+ <div class="stat"><small>In progress</small><strong id="progressStat">—</strong></div>
+ <div class="stat"><small>Resolved</small><strong id="resolvedStat">—</strong></div>
+</section>
+
+<main>
+<section id="tab-alerts">
+ <div class="layout">
+  <div class="panel">
+   <div class="panelhead"><div><h2>Live community alerts</h2><div class="sub">Latest reports shared by Karachi residents</div></div><button class="btn secondary small" id="refreshBtn">↻ Refresh</button></div>
+   <div class="filters">
+    <div class="field"><label for="areaFilter">Search area or title</label><input id="areaFilter" placeholder="e.g. Gulshan, Nazimabad"></div>
+    <div class="field"><label for="categoryFilter">Issue type</label><select id="categoryFilter"><option value="">All issue types</option><option>Water Leakage</option><option>Water Shortage</option><option>Urban Flooding</option><option>Drainage Problem</option><option>Other</option></select></div>
+    <div class="field"><label for="statusFilter">Status</label><select id="statusFilter"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option><option>Rejected</option></select></div>
+   </div>
+   <div id="feed" class="feed"><div class="empty"><span class="spinner"></span>Loading reports…</div></div>
+  </div>
+  <aside>
+   <div class="panel"><div class="panelhead"><div><h2>Karachi alert map</h2><div class="sub">Schematic view of reported coordinates</div></div><span class="pill">LIVE</span></div>
+    <div id="map" class="map"><span class="maplabel" style="top:13%;left:40%">NORTH KARACHI</span><span class="maplabel" style="top:37%;left:8%">ORANGI</span><span class="maplabel" style="top:48%;left:55%">GULSHAN</span><span class="maplabel" style="top:75%;left:55%">CLIFTON</span><span class="maplabel" style="top:82%;left:15%">LYARI</span><span class="maplabel" style="top:66%;left:80%">KORANGI</span></div>
+    <div class="mapnote">Pins are plotted from report latitude/longitude on a simplified, non-navigation map. Use a dedicated maps service for turn-by-turn directions.</div>
+   </div>
+   <div class="panel"><h2>How it works</h2><p class="sub">1. Sign in to submit a verified community report.<br>2. Add the area, details and optional photo.<br>3. Track the report status as it changes.</p><button class="btn" style="width:100%;margin-top:8px" data-goto="report">Report a water issue</button></div>
+  </aside>
+ </div>
+</section>
+
+<section id="tab-report" class="hidden">
+ <div class="layout">
+  <div class="panel"><div class="panelhead"><div><h2>Report a water issue</h2><div class="sub">Give clear details so the community can understand the issue.</div></div><span class="pill">MAX 2 MB PHOTO</span></div>
+   <div id="reportAuth" class="notice">Please log in or create an account before submitting a report. <button class="ghost" id="showLoginFromReport" style="color:var(--cyan);padding:0">Open login</button></div>
+   <form id="reportForm">
+    <div class="formgrid">
+     <div class="field full"><label for="rTitle">Report title *</label><input id="rTitle" required minlength="5" maxlength="100" placeholder="e.g. Pipeline leaking near main road"></div>
+     <div class="field"><label for="rCategory">Issue category *</label><select id="rCategory" required><option value="">Select issue</option><option>Water Leakage</option><option>Water Shortage</option><option>Urban Flooding</option><option>Drainage Problem</option><option>Other</option></select></div>
+     <div class="field"><label for="rArea">Area / neighbourhood *</label><input id="rArea" required minlength="2" maxlength="100" placeholder="e.g. North Nazimabad"></div>
+     <div class="field full"><label for="rDescription">Description *</label><textarea id="rDescription" required minlength="10" maxlength="1500" placeholder="Describe where it is happening and how long it has been happening…"></textarea></div>
+     <div class="field"><label for="rLat">Latitude (optional)</label><input id="rLat" type="number" step="any" min="-90" max="90" placeholder="24.942"></div>
+     <div class="field"><label for="rLng">Longitude (optional)</label><input id="rLng" type="number" step="any" min="-180" max="180" placeholder="67.045"></div>
+     <div class="field full"><label for="rImage">Photo (optional: JPG, PNG, WebP)</label><input id="rImage" type="file" accept="image/jpeg,image/png,image/webp"><span class="hint">Only one image, maximum 2 MB.</span></div>
+     <div class="full"><button id="submitReport" class="btn" type="submit">Submit community report</button></div>
+    </div>
+   </form>
+  </div>
+  <aside class="panel"><h2>Before you submit</h2><p class="sub">• Choose the closest matching category.<br>• Mention a recognisable landmark or street.<br>• Do not include private personal information.<br>• Never enter floodwater or approach exposed electrical wires.</p><div class="notice">Reports are stored in this project’s database. Submission does not mean a government department has been notified.</div></aside>
+ </div>
+</section>
+
+<section id="tab-ai" class="hidden">
+ <div class="layout">
+  <div class="panel"><div class="panelhead"><div><h2>Water &amp; safety assistant</h2><div class="sub">Ask for practical guidance about water issues in Karachi.</div></div><span class="pill">AI SUPPORT</span></div>
+   <div id="aiAuth" class="notice">Log in to use the AI assistant. <button class="ghost" id="showLoginFromAI" style="color:var(--cyan);padding:0">Open login</button></div>
+   <div id="chat" class="chat"><div class="bubble bot">Assalam-o-alaikum! Tell me about your water or drainage concern. I can offer general, practical guidance.</div></div>
+   <form id="aiForm" class="inline"><input id="aiMessage" required minlength="2" maxlength="2000" placeholder="Describe your water issue…"><button id="aiSend" class="btn" type="submit">Send</button></form>
+   <p class="hint">AI guidance is informational. For immediate danger, contact local emergency services.</p>
+  </div>
+  <aside class="panel"><h2>Quick safety reminders</h2><p class="sub">• Keep away from floodwater and downed electrical wires.<br>• Use safe, treated drinking water.<br>• Do not open manholes or enter flooded drains.<br>• Include location and duration when reporting an issue.</p></aside>
+ </div>
+</section>
+
+<section id="tab-admin" class="hidden">
+ <div id="adminLoginPanel" class="panel" style="max-width:520px;margin:auto"><h2>Admin login</h2><p class="sub">Use the administrator account configured for this backend.</p><form id="loginForm" style="display:grid;gap:12px;margin-top:16px"><div class="field"><label>Email</label><input id="loginEmail" type="email" required autocomplete="username"></div><div class="field"><label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password"></div><button class="btn" id="loginBtn">Log in</button><div class="hint">Need a regular resident account? <button class="ghost" id="toggleSignup" type="button" style="color:var(--cyan);padding:0">Create account</button></div></form>
+ <form id="signupForm" class="hidden" style="display:grid;gap:12px;margin-top:16px"><div class="field"><label>Name</label><input id="signupName" minlength="2" maxlength="60" required></div><div class="field"><label>Email</label><input id="signupEmail" type="email" required></div><div class="field"><label>Password (8+ characters)</label><input id="signupPassword" type="password" minlength="8" maxlength="72" required></div><button class="btn">Create resident account</button><button type="button" class="ghost" id="backLogin">Back to login</button></form></div>
+ <div id="adminPanel" class="hidden">
+  <div class="stats"><div class="stat"><small>Users</small><strong id="adminUsers">—</strong></div><div class="stat"><small>Total reports</small><strong id="adminTotal">—</strong></div><div class="stat"><small>Pending</small><strong id="adminPending">—</strong></div><div class="stat"><small>Resolved</small><strong id="adminResolved">—</strong></div></div>
+  <div class="panel"><div class="panelhead"><div><h2>Manage reports</h2><div class="sub">Update report status and optionally add an admin note.</div></div><button class="btn secondary small" id="adminRefresh">Refresh</button></div><div id="adminReports"></div></div>
+  <div class="panel"><div class="panelhead"><div><h2>Session</h2><div class="sub" id="adminIdentity"></div></div><button class="btn danger small" id="logoutBtn">Log out</button></div></div>
+ </div>
+</section>
+</main>
+<footer>Paani Alert Karachi • CodeStorm Hack Day 2026 • Community information prototype</footer>
+</div>
+<div id="toasts" class="toastbox" aria-live="polite"></div>
+<script>
+(() => {
+ const API='http://localhost:5000/api';
+ const $=id=>document.getElementById(id);
+ let token=localStorage.getItem('paani_token')||'', currentUser=null, reports=[];
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const toast=(msg,type='')=>{const el=document.createElement('div');el.className='toast '+type;el.textContent=msg;$('toasts').append(el);setTimeout(()=>el.remove(),4200)};
+ const authHeaders=()=>token?{Authorization:'Bearer '+token}:{};
+ async function request(path,opts={}) {
+   const headers={...(opts.body instanceof FormData?{}:{'Content-Type':'application/json'}),...authHeaders(),...(opts.headers||{})};
+   const res=await fetch(API+path,{...opts,headers});
+   let data=null;try{data=await res.json()}catch{}
+   if(!res.ok) throw new Error(data?.error||`Request failed (${res.status})`);
+   return data;
+ }
+ function setBusy(btn,busy,label){if(!btn)return;btn.disabled=busy;btn.innerHTML=busy?'<span class="spinner"></span>Working…':label}
+ function go(tab){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['alerts','report','ai','admin'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==tab));if(tab==='admin')renderAuthState()}
+ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+ document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
+ async function checkHealth(){try{await fetch(API+'/reports',{signal:AbortSignal.timeout(5000)});$('apiStatus').className='status online';$('apiStatus').innerHTML='<i class="dot"></i>Connected'}catch{$('apiStatus').className='status offline';$('apiStatus').innerHTML='<i class="dot"></i>Offline'}}
+ function userUI(){ $('userChip').textContent=currentUser?currentUser.name+(currentUser.role==='admin'?' • ADMIN':'') : ''; $('reportAuth').classList.toggle('hidden',!!currentUser);$('aiAuth').classList.toggle('hidden',!!currentUser); }
+ async function restoreSession(){if(!token){userUI();return}try{currentUser=await request('/me');userUI()}catch{token='';localStorage.removeItem('paani_token');currentUser=null;userUI()}}
+ function statusClass(s){return 'status-'+String(s||'Pending').replace(/\s/g,'-')}
+ function renderFeed(items){
+  const feed=$('feed'); if(!items.length){feed.innerHTML='<div class="empty">No reports match these filters yet.</div>';return}
+  feed.innerHTML=items.map(r=>`<article class="report"><div class="reporttop"><div><h3>${esc(r.title)}</h3><div class="meta"><span>📍 ${esc(r.area)}</span><span>▦ ${esc(r.category)}</span><span>${r.createdAt?new Date(r.createdAt).toLocaleString():''}</span></div></div><span class="pill ${statusClass(r.status)}">${esc(r.status||'Pending')}</span></div><p>${esc(r.description||'')}</p>${r.image?`<a href="${esc(r.image.startsWith('http')?r.image:'http://localhost:5000'+r.image)}" target="_blank" rel="noopener" class="hint">View attached photo ↗</a>`:''}</article>`).join('');
+ }
+ function drawPins(items){
+  const map=$('map');map.querySelectorAll('.pin').forEach(p=>p.remove());
+  const valid=items.filter(r=>Number.isFinite(Number(r.lat))&&Number.isFinite(Number(r.lng)));
+  valid.forEach(r=>{const x=Math.max(8,Math.min(92,(Number(r.lng)-66.85)/.45*100));const y=Math.max(10,Math.min(90,(25.12-Number(r.lat))/.42*100));const pin=document.createElement('span');pin.className='pin '+(r.status==='Resolved'?'resolved':r.status==='In Progress'?'progress':'');pin.style.left=x+'%';pin.style.top=y+'%';pin.title=r.title+' — '+r.area;map.append(pin)});
+ }
+ function updateStats(items){$('totalStat').textContent=items.length;$('pendingStat').textContent=items.filter(x=>x.status==='Pending').length;$('progressStat').textContent=items.filter(x=>x.status==='In Progress').length;$('resolvedStat').textContent=items.filter(x=>x.status==='Resolved').length}
+ async function loadReports(){
+  $('feed').innerHTML='<div class="empty"><span class="spinner"></span>Loading reports…</div>';
+  const q=$('areaFilter').value.trim(),category=$('categoryFilter').value,status=$('statusFilter').value;
+  const params=new URLSearchParams();if(q)params.set('q',q);if(category)params.set('category',category);if(status)params.set('status',status);
+  try{reports=await request('/reports?'+params.toString());renderFeed(reports);drawPins(reports);updateStats(reports);$('apiStatus').className='status online';$('apiStatus').innerHTML='<i class="dot"></i>Connected'}
+  catch(e){$('feed').innerHTML=`<div class="empty">Could not load reports.<br>${esc(e.message)}<br><span class="hint">Check that the backend is running on port 5000.</span></div>`;$('apiStatus').className='status offline';$('apiStatus').innerHTML='<i class="dot"></i>Offline';toast(e.message,'error')}
+ }
+ $('refreshBtn').onclick=loadReports;let filterTimer;['areaFilter','categoryFilter','statusFilter'].forEach(id=>$(id).addEventListener(id==='areaFilter'?'input':'change',()=>{clearTimeout(filterTimer);filterTimer=setTimeout(loadReports,id==='areaFilter'?350:0)}));
+ $('showLoginFromReport').onclick=()=>go('admin');$('showLoginFromAI').onclick=()=>go('admin');
+ $('reportForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!token){toast('Please log in before submitting a report.','error');go('admin');return}
+  const file=$('rImage').files[0];if(file&&(file.size>2*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))){toast('Photo must be JPG, PNG or WebP and no larger than 2 MB.','error');return}
+  const body=new FormData();['title','category','description','area'].forEach(k=>body.append(k,$('r'+k[0].toUpperCase()+k.slice(1)).value.trim()));
+  if($('rLat').value)body.append('lat',$('rLat').value);if($('rLng').value)body.append('lng',$('rLng').value);if(file)body.append('image',file);
+  const btn=$('submitReport');setBusy(btn,true,'Submit community report');
+  try{await request('/reports',{method:'POST',body});toast('Report submitted successfully.','success');$('reportForm').reset();go('alerts');await loadReports()}
+  catch(err){toast(err.message,'error')}finally{setBusy(btn,false,'Submit community report')}
+ });
+ function addBubble(text,who){const el=document.createElement('div');el.className='bubble '+who;el.textContent=text;$('chat').append(el);$('chat').scrollTop=$('chat').scrollHeight}
+ $('aiForm').addEventListener('submit',async e=>{e.preventDefault();if(!token){toast('Please log in to use the AI assistant.','error');go('admin');return}const msg=$('aiMessage').value.trim();if(!msg)return;addBubble(msg,'me');$('aiMessage').value='';const btn=$('aiSend');setBusy(btn,true,'Send');try{const data=await request('/ai',{method:'POST',body:JSON.stringify({message:msg})});addBubble(data.reply||'AI response unavailable.', 'bot');if(data.fallback)addBubble('AI fallback is active. Gemini may not be configured; general safety guidance is being shown.','bot')}catch(err){addBubble('I could not reach the assistant: '+err.message,'bot')}finally{setBusy(btn,false,'Send')}});
+ function renderAuthState(){const isAdmin=currentUser?.role==='admin';$('adminLoginPanel').classList.toggle('hidden',!!currentUser);$('adminPanel').classList.toggle('hidden',!isAdmin);if(currentUser&&!isAdmin){$('adminLoginPanel').classList.remove('hidden');$('adminLoginPanel').innerHTML='<h2>Resident account active</h2><p class="sub">You are signed in as '+esc(currentUser.name)+'. Admin features require an admin account.</p><button class="btn danger" id="residentLogout">Log out</button>'; $('residentLogout').onclick=logout}}
+ $('toggleSignup').onclick=()=>{$('loginForm').classList.add('hidden');$('signupForm').classList.remove('hidden')};$('backLogin').onclick=()=>{$('signupForm').classList.add('hidden');$('loginForm').classList.remove('hidden')};
+ async function saveSession(data){token=data.token;localStorage.setItem('paani_token',token);currentUser=data.user;userUI();renderAuthState();toast('Signed in successfully.','success')}
+ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginBtn');setBusy(btn,true,'Log in');try{const data=await request('/auth/login',{method:'POST',body:JSON.stringify({email:$('loginEmail').value.trim(),password:$('loginPassword').value})});await saveSession(data);if(currentUser.role==='admin')await loadAdmin();else toast('Resident login ready.','success')}catch(err){toast(err.message,'error')}finally{setBusy(btn,false,'Log in')}});
+ $('signupForm').addEventListener('submit',async e=>{e.preventDefault();try{const data=await request('/auth/signup',{method:'POST',body:JSON.stringify({name:$('signupName').value.trim(),email:$('signupEmail').value.trim(),password:$('signupPassword').value})});await saveSession(data);$('signupForm').reset();go('report')}catch(err){toast(err.message,'error')}});
+ function logout(){token='';currentUser=null;localStorage.removeItem('paani_token');location.reload()}
+ async function loadAdmin(){if(currentUser?.role!=='admin')return;try{const [stats,items]=await Promise.all([request('/admin/stats'),request('/admin/reports')]);$('adminUsers').textContent=stats.users;$('adminTotal').textContent=stats.total;$('adminPending').textContent=stats.byStatus.find(x=>x._id==='Pending')?.count||0;$('adminResolved').textContent=stats.byStatus.find(x=>x._id==='Resolved')?.count||0;$('adminIdentity').textContent=currentUser.name+' • '+currentUser.email;$('adminReports').innerHTML=items.map(r=>`<div class="adminrow"><div><strong>${esc(r.title)}</strong><div class="meta">${esc(r.area)} · ${esc(r.category)} · ${esc(r.user?.name||'Resident')}</div></div><select data-status="${esc(r._id)}">${['Pending','In Progress','Resolved','Rejected'].map(s=>`<option ${r.status===s?'selected':''}>${s}</option>`).join('')}</select><button class="btn small" data-save="${esc(r._id)}">Update</button></div>`).join('')||'<div class="empty">No reports found.</div>';document.querySelectorAll('[data-save]').forEach(btn=>btn.onclick=async()=>{const id=btn.dataset.save,select=document.querySelector(`[data-status="${CSS.escape(id)}"]`);const note=prompt('Optional admin note:')||'';try{await request('/admin/reports/'+encodeURIComponent(id)+'/status',{method:'PATCH',body:JSON.stringify({status:select.value,note})});toast('Report status updated.','success');await loadAdmin();await loadReports()}catch(e){toast(e.message,'error')}})}catch(e){toast('Admin data: '+e.message,'error')}}
+ $('adminRefresh').onclick=loadAdmin;
+ $('logoutBtn').onclick=logout;
+ restoreSession().then(()=>{checkHealth();loadReports();if(currentUser?.role==='admin')loadAdmin()});
+ setInterval(checkHealth,15000);
+})();
+</script>
+</body></html>
